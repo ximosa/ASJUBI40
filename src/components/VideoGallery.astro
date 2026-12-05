@@ -1,0 +1,22 @@
+---
+import { videos, channelUrl } from '../data/videos.js';
+---
+<section class="section" id="videos" aria-labelledby="videos-title"><div class="container">
+  <div class="section-heading"><p class="eyebrow">Radio y TV ASJUBI40</p><h2 id="videos-title">La causa también se escucha</h2><p>Entrevistas, testimonios e información para entender por qué seguimos reivindicando justicia.</p></div>
+  <div class="video-grid">{videos.map((video, index) => <article class="video-card"><a class="video-thumb" href={video.url} target="_blank" rel="noreferrer" aria-label={`Ver en el canal de YouTube: ${video.title}`}><span class="play" aria-hidden="true">▶</span><span class="thumb-label">ASJUBI40 · {String(index + 1).padStart(2, '0')}</span></a><div class="video-info"><p>{video.date}</p><h3>{video.title}</h3><span>{video.summary}</span></div></article>)}</div>
+  <p class="channel-link"><a class="button button-navy" href={channelUrl} target="_blank" rel="noreferrer">Visita nuestro canal de YouTube <span aria-hidden="true">↗</span></a></p>
+</div></section>
+<style>
+  .video-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+  .video-card { overflow:hidden; border:1px solid #dfe5eb; border-radius:7px; background:white; }
+  .video-thumb { position:relative; min-height:200px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#102c46,#35536c 55%,#c05b4c); color:white; text-decoration:none; }
+  .video-thumb::before { position:absolute; inset:0; background:linear-gradient(0deg,#071d30aa,transparent 65%); content:""; }
+  .play { z-index:1; width:58px; height:58px; display:grid; place-items:center; padding-left:4px; border:1px solid #ffffffaa; border-radius:50%; background:#c81e1e; font-size:1.25rem; }
+  .thumb-label { position:absolute; z-index:1; right:1rem; bottom:.8rem; left:1rem; font-size:.8rem; font-weight:800; letter-spacing:.1em; }
+  .video-info { padding:1.1rem 1.2rem 1.35rem; }
+  .video-info p { margin:0 0 .35rem; color:#bd2b24; font-size:.78rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+  .video-info h3 { margin:.1rem 0 .5rem; color:#0f2942; font-size:1.2rem; }
+  .video-info span { color:#536170; font-size:.95rem; }
+  .channel-link { margin:2rem 0 0; text-align:center; }
+  @media(max-width:750px) { .video-grid { grid-template-columns:1fr; } }
+</style>

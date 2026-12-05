@@ -1,0 +1,16 @@
+---
+import { milestones } from '../data/milestones.js';
+---
+<section class="section section-soft" id="actualidad" aria-labelledby="timeline-title"><div class="container">
+  <div class="section-heading"><p class="eyebrow">Actualidad parlamentaria</p><h2 id="timeline-title">Una reivindicación que sigue avanzando</h2><p>La asociación mantiene abierta la interlocución social e institucional hasta lograr una solución justa.</p></div>
+  <ol class="timeline">{milestones.map((item) => <li><span class="timeline-dot" aria-hidden="true"></span><div><p class="timeline-date">{item.date}</p><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol>
+</div></section>
+<style>
+  .timeline { max-width:790px; margin:0 auto; padding:0; list-style:none; }
+  .timeline li { position:relative; display:grid; grid-template-columns:28px 1fr; gap:1.2rem; padding:0 0 2rem; }
+  .timeline li:not(:last-child)::before { position:absolute; top:14px; bottom:0; left:9px; width:2px; background:#d8e0e7; content:""; }
+  .timeline-dot { z-index:1; width:20px; height:20px; margin-top:4px; border:5px solid #c81e1e; border-radius:50%; background:#fff; }
+  .timeline-date { margin:0 0 .25rem; color:#bd2b24; font-size:.82rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  .timeline h3 { margin:.1rem 0 .35rem; color:#0f2942; font-size:1.25rem; }
+  .timeline li div > p:last-child { margin:0; color:#536170; }
+</style>

@@ -1,0 +1,43 @@
+<header class="site-header">
+  <nav class="container nav" aria-label="Navegación principal">
+    <a class="brand" href="#inicio" aria-label="ASJUBI40, inicio"><span>ASJUBI40</span><small>40 años son 40 años</small></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Abrir menú</span><i></i><i></i><i></i></button>
+    <div class="nav-links" id="nav-links">
+      <a href="#injusticia">La injusticia</a><a href="#datos">Datos clave</a><a href="#actualidad">Actualidad</a><a href="#videos">Vídeos</a>
+      <a class="button nav-cta" href="#unete">Firma / Únete</a>
+    </div>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const links = document.querySelector<HTMLElement>('#nav-links');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    links?.classList.toggle('is-open', !expanded);
+    toggle.querySelector('.sr-only')!.textContent = expanded ? 'Abrir menú' : 'Cerrar menú';
+  });
+  links?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    links.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+<style>
+  .site-header { position: sticky; z-index: 20; top: 0; background: #fff; border-bottom: 1px solid #e6eaee; }
+  .nav { min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+  .brand { display:flex; flex-direction:column; color:#0f2942; text-decoration:none; line-height:1.15; }
+  .brand span { font-size:1.35rem; font-weight:800; letter-spacing:.03em; }
+  .brand small { margin-top:.3rem; font-size:.75rem; font-weight:600; }
+  .nav-links { display:flex; align-items:center; gap:1.5rem; }
+  .nav-links > a:not(.button) { color:#263e52; font-size:.92rem; font-weight:700; text-decoration:none; }
+  .nav-links > a:not(.button):hover { color:#c81e1e; }
+  .nav-cta { min-height:46px; padding:.55rem .9rem; font-size:.9rem; }
+  .menu-toggle { display:none; width:48px; height:48px; border:1px solid #ccd4dc; border-radius:4px; background:white; }
+  .menu-toggle i { display:block; width:22px; height:2px; margin:5px auto; background:#0f2942; }
+  @media(max-width:850px) {
+    .menu-toggle { display:block; }
+    .nav-links { display:none; position:absolute; top:78px; left:0; right:0; padding:1rem 1.25rem 1.4rem; align-items:stretch; flex-direction:column; gap:.3rem; background:#fff; border-bottom:1px solid #dfe5eb; box-shadow:0 12px 20px #0f294214; }
+    .nav-links.is-open { display:flex; }
+    .nav-links > a:not(.button) { padding:.65rem .3rem; font-size:1rem; }
+    .nav-cta { margin-top:.5rem; }
+  }
+</style>

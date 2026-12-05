@@ -1,0 +1,42 @@
+<section class="calc-wrap" aria-labelledby="calc-title"><div class="container calc-layout">
+  <div><p class="eyebrow">Ponle cifras a la injusticia</p><h2 id="calc-title">¿Cuánto supone la reducción?</h2><p>Introduce una pensión mensual teórica y un porcentaje aproximado de reducción. La estimación muestra la diferencia anual y acumulada en 15 años.</p><p class="calc-disclaimer">Simulación orientativa: no sustituye un cálculo oficial ni contempla impuestos, revalorizaciones o pagas extraordinarias.</p></div>
+  <form class="calculator" id="calculator" aria-describedby="calc-help">
+    <p id="calc-help">Modifica los valores para ver una estimación.</p>
+    <label for="pension">Pensión mensual teórica (€)</label><input id="pension" name="pension" type="number" min="0" max="20000" step="50" value="1800" inputmode="decimal" />
+    <label for="reduction">Reducción estimada (%)</label><div class="range-row"><input id="reduction" name="reduction" type="range" min="1" max="30" value="15" /><output id="reduction-value" for="reduction">15%</output></div>
+    <div class="calc-results" aria-live="polite" aria-atomic="true"><div><span>Pérdida al mes</span><strong id="monthly-loss">270 €</strong></div><div><span>Pérdida al año (12 pagas)</span><strong id="annual-loss">3.240 €</strong></div><div class="total"><span>En 15 años (sin revalorización)</span><strong id="long-loss">48.600 €</strong></div></div>
+  </form>
+</div></section>
+<script>
+  const pension = document.querySelector<HTMLInputElement>('#pension');
+  const reduction = document.querySelector<HTMLInputElement>('#reduction');
+  const euro = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+  const update = () => {
+    const monthly = Math.max(0, Number(pension?.value) || 0) * (Number(reduction?.value) || 0) / 100;
+    document.querySelector('#reduction-value')!.textContent = `${reduction?.value}%`;
+    document.querySelector('#monthly-loss')!.textContent = `${euro.format(monthly)} €`;
+    document.querySelector('#annual-loss')!.textContent = `${euro.format(monthly * 12)} €`;
+    document.querySelector('#long-loss')!.textContent = `${euro.format(monthly * 12 * 15)} €`;
+  };
+  pension?.addEventListener('input', update); reduction?.addEventListener('input', update);
+</script>
+<style>
+  .calc-wrap { padding:5.5rem 0; background:#fff4f1; }
+  .calc-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .calc-layout h2 { margin:.4rem 0 1rem; color:#0f2942; font-family:"DM Serif Display",Georgia,serif; font-size:clamp(2.2rem,4vw,3.2rem); line-height:1.12; }
+  .calc-layout > div > p:not(.eyebrow) { color:#506070; }
+  .calc-disclaimer { font-size:.86rem; }
+  .calculator { padding:1.6rem; border:1px solid #ead3ce; border-radius:8px; background:#fff; box-shadow:0 12px 35px #0f29420c; }
+  .calculator > p { margin:0 0 1.2rem; color:#536170; font-size:.92rem; }
+  .calculator label { display:block; margin:.9rem 0 .35rem; color:#0f2942; font-size:.95rem; font-weight:800; }
+  .calculator input[type=number] { width:100%; min-height:50px; padding:.6rem .75rem; border:1px solid #aebac5; border-radius:4px; background:white; }
+  .range-row { display:flex; align-items:center; gap:1rem; }
+  .range-row input { width:100%; min-height:40px; accent-color:#c81e1e; }
+  .range-row output { min-width:3.3rem; color:#c81e1e; font-weight:800; }
+  .calc-results { margin-top:1.5rem; border-top:1px solid #e3e7eb; }
+  .calc-results div { display:flex; justify-content:space-between; gap:1rem; padding:.75rem 0; border-bottom:1px solid #e3e7eb; }
+  .calc-results span { color:#536170; font-size:.9rem; }
+  .calc-results strong { white-space:nowrap; color:#0f2942; }
+  .calc-results .total strong { color:#c81e1e; font-size:1.2rem; }
+  @media(max-width:750px) { .calc-layout { grid-template-columns:1fr; gap:1.5rem; } }
+</style>

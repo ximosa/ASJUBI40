@@ -1,0 +1,50 @@
+<section class="join-section" id="unete" aria-labelledby="join-title"><div class="container join-layout">
+  <div class="join-copy"><p class="eyebrow">Tu voz cuenta</p><h2 id="join-title">Súmate a la lucha por una jubilación justa</h2><p>Déjanos tus datos para manifestar tu apoyo a esta reivindicación y recibir información de la campaña.</p><div class="join-quote">“La lucha continúa hasta conseguir justicia.”</div><div class="share"><strong>Comparte la campaña</strong><div><a href="https://wa.me/?text=Apoya%20la%20reivindicaci%C3%B3n%20de%20ASJUBI40%3A%2040%20a%C3%B1os%20son%2040%20a%C3%B1os" target="_blank" rel="noreferrer">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=40%20a%C3%B1os%20son%2040%20a%C3%B1os.%20Apoya%20a%20ASJUBI40" target="_blank" rel="noreferrer">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.asjubi40.org" target="_blank" rel="noreferrer">Facebook</a></div></div></div>
+  <form class="join-form" id="join-form">
+    <p class="form-intro">Formulario de adhesión</p>
+    <label for="name">Nombre y apellidos <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required minlength="2" />
+    <label for="province">Provincia <span aria-hidden="true">*</span></label><select id="province" name="province" required><option value="">Selecciona tu provincia</option>{['A Coruña','Álava','Albacete','Alicante','Almería','Asturias','Ávila','Badajoz','Barcelona','Burgos','Cáceres','Cádiz','Cantabria','Castellón','Ciudad Real','Córdoba','Cuenca','Girona','Granada','Guadalajara','Gipuzkoa','Huelva','Huesca','Illes Balears','Jaén','La Rioja','Las Palmas','León','Lleida','Lugo','Madrid','Málaga','Murcia','Navarra','Ourense','Palencia','Pontevedra','Salamanca','Santa Cruz de Tenerife','Segovia','Sevilla','Soria','Tarragona','Teruel','Toledo','Valencia','Valladolid','Bizkaia','Zamora','Zaragoza','Ceuta','Melilla'].map((province) => <option>{province}</option>)}</select>
+    <label for="years">Años cotizados <span aria-hidden="true">*</span></label><input id="years" name="years" type="number" min="1" max="70" required inputmode="numeric" />
+    <div class="contact-grid"><div><label for="email">Email (opcional)</label><input id="email" name="email" type="email" autocomplete="email" /></div><div><label for="phone">Teléfono (opcional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div></div>
+    <label class="consent"><input type="checkbox" required /><span>He leído la información y acepto que ASJUBI40 utilice mis datos para gestionar esta adhesión. <a href="#privacidad">Información de privacidad</a>. <b aria-hidden="true">*</b></span></label>
+    <button class="button" type="submit">Enviar mi adhesión <span aria-hidden="true">→</span></button>
+    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    <p class="form-note">Los campos marcados con * son obligatorios. Este prototipo no envía datos a un servidor.</p>
+  </form>
+</div></section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#join-form');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const status = document.querySelector<HTMLElement>('#form-status');
+    if (!form.reportValidity()) return;
+    status!.textContent = 'Gracias por sumarte. El formulario está listo, pero el envío requiere conectar un servicio de recepción de datos.';
+    form.reset();
+  });
+</script>
+<style>
+  .join-section { padding:6rem 0; background:#0f2942; color:white; }
+  .join-layout { display:grid; grid-template-columns:.9fr 1.1fr; gap:4rem; align-items:start; }
+  .join-copy .eyebrow { color:#ffb39e; }
+  .join-copy h2 { margin:.4rem 0 1rem; font-family:"DM Serif Display",Georgia,serif; font-size:clamp(2.3rem,4.4vw,3.5rem); line-height:1.1; }
+  .join-copy > p:not(.eyebrow) { color:#d5dde4; }
+  .join-quote { margin-top:2rem; padding-left:1rem; border-left:3px solid #ff8e74; color:#ffd7ca; font-family:Georgia,serif; font-size:1.35rem; }
+  .share { margin-top:3rem; }
+  .share > strong { display:block; margin-bottom:.7rem; }
+  .share div { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .share a { min-height:44px; display:inline-flex; align-items:center; padding:.45rem .8rem; border:1px solid #aebac5; border-radius:4px; color:white; font-size:.9rem; font-weight:700; text-decoration:none; }
+  .share a:hover { background:#ffffff18; }
+  .join-form { padding:1.6rem; border-radius:7px; background:white; color:#172b3b; }
+  .form-intro { margin:0 0 1rem; color:#0f2942; font-size:1.3rem; font-weight:800; }
+  .join-form label { display:block; margin:.75rem 0 .3rem; font-size:.92rem; font-weight:800; }
+  .join-form label span,.join-form label b { color:#bd2b24; }
+  .join-form input:not([type=checkbox]),.join-form select { width:100%; min-height:48px; padding:.55rem .65rem; border:1px solid #9caab6; border-radius:4px; background:#fff; color:#172b3b; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .consent { display:flex !important; gap:.7rem; align-items:flex-start; margin:1.2rem 0 !important; color:#536170; font-size:.82rem !important; font-weight:500 !important; line-height:1.5; }
+  .consent input { width:22px; height:22px; flex:none; margin-top:.1rem; accent-color:#c81e1e; }
+  .consent a { color:#0f5886; }
+  .form-status { min-height:1.5rem; margin:.8rem 0 0; color:#176344; font-weight:700; }
+  .form-note { margin:0; color:#687887; font-size:.78rem; }
+  @media(max-width:800px) { .join-layout { grid-template-columns:1fr; gap:2.5rem; } }
+  @media(max-width:500px) { .contact-grid { grid-template-columns:1fr; gap:0; } .join-form { padding:1.2rem; } }
+</style>
