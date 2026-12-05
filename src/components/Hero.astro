@@ -1,18 +1,21 @@
+---
+const heroImage = `${import.meta.env.BASE_URL}hero.webp`;
+---
 <section class="hero" id="inicio" aria-labelledby="hero-title">
-  <div class="hero-image" role="img" aria-label="Personas mayores unidas en una concentración ciudadana"></div>
+  <div class="hero-image" style={`--hero-image: url("${heroImage}")`} role="img" aria-label="Personas mayores unidas en una concentración ciudadana"></div>
   <div class="hero-shade"></div>
   <div class="container hero-content">
     <p class="hero-kicker">Jubilación anticipada · Largas carreras de cotización</p>
     <h1 id="hero-title">40 años cotizados no merecen un <em>castigo de por vida</em></h1>
     <p class="hero-copy">Pedimos que se eliminen los coeficientes reductores para quienes han cotizado 40 años o más. Una vida entera de trabajo merece una jubilación justa.</p>
-    <div class="hero-actions"><a class="button" href="#injusticia">Lee nuestro manifiesto <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#actualidad">Ver últimas novedades</a></div>
+    <div class="hero-actions"><a class="button" href="#injusticia">Lee nuestro manifiesto <span aria-hidden="true">↗</span></a><a class="button button-outline signature-cta" href="https://www.change.org/p/cotizamos-m%C3%A1s-de-40-a%C3%B1os-exigimos-jubilarnos-sin-penalizaci%C3%B3n" target="_blank" rel="noopener noreferrer">Recogida de firmas importante <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></div>
     <p class="hero-note">Una reivindicación colectiva por la equidad y la dignidad.</p>
   </div>
   <div class="hero-mark" aria-hidden="true"><strong>40</strong><span>AÑOS<br>SON 40<br>AÑOS</span></div>
 </section>
 <style>
   .hero { position:relative; min-height:650px; display:flex; align-items:center; overflow:hidden; background:#0f2942; color:white; }
-  .hero-image { position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=2000&q=85'); background-size:cover; background-position:center 42%; filter:saturate(.55); }
+  .hero-image { position:absolute; inset:0; background-image:var(--hero-image); background-size:cover; background-position:center 42%; filter:saturate(.55); }
   .hero-shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,29,48,.94) 0%,rgba(8,29,48,.82) 48%,rgba(8,29,48,.3) 100%); }
   .hero-content { position:relative; z-index:1; padding-block:6rem; max-width:1120px; }
   .hero-kicker { color:#ffd7ca; font-size:.85rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; }
@@ -20,6 +23,8 @@
   h1 em { color:#ffb39e; font-style:normal; }
   .hero-copy { max-width:680px; color:#f0f3f5; font-size:1.18rem; }
   .hero-actions { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2rem; }
+  .signature-cta { border-color:#fff; background:#fff; color:#0f2942; }
+  .signature-cta:hover { background:#ffe5de; }
   .hero-note { margin-top:1.8rem; color:#d5dde4; font-size:.9rem; }
   .hero-mark { position:absolute; right:max(4vw,calc((100vw - 1200px)/2)); bottom:9%; display:flex; align-items:center; gap:.6rem; color:#fff9; }
   .hero-mark strong { font-family:Georgia,serif; font-size:5rem; line-height:1; }
