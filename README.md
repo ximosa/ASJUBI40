@@ -8,10 +8,10 @@ Web estática de la campaña ciudadana **ASJUBI40**, que reclama una jubilación
 - Información sobre la reivindicación, cifras comunicadas por la asociación y cronología de la campaña.
 - Calculadora orientativa de la reducción estimada en la pensión.
 - Enlaces al canal oficial de YouTube y opciones para compartir la campaña.
-- Formulario de adhesión con validación en el navegador.
+- Llamada a la acción para firmar la petición de Change.org y enlaces a las redes oficiales.
 - Estilos con Tailwind CSS 4 y CSS propio; salida estática generada con Astro.
 
-> **Nota sobre el formulario:** actualmente funciona solo en el navegador y no transmite ni almacena datos. Para recoger adhesiones hay que conectarlo a un servicio de formularios o a un backend y publicar la política de privacidad correspondiente.
+> **Firmas:** la recogida de firmas se realiza directamente en Change.org; este sitio no almacena datos personales.
 
 ## Requisitos
 
