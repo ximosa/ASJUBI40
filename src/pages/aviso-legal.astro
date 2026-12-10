@@ -1,0 +1,66 @@
+﻿---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<Layout title="Aviso legal | ASJUBI40" description="Información legal sobre el sitio web de ASJUBI40.">
+  <main id="contenido" class="legal-page">
+    <div class="legal-wrap">
+      <a class="back-link" href={`${baseUrl}#inicio`}>← Volver a ASJUBI40</a>
+      <p class="eyebrow">Información del sitio</p>
+      <h1>Aviso legal</h1>
+      <p class="lead">Este sitio web informa sobre la campaña de ASJUBI40 en favor de una jubilación justa para las personas con largas carreras de cotización.</p>
+
+      <section>
+        <h2>1. Titular del sitio</h2>
+        <p>El titular y responsable de este sitio es ASJUBI40. Para completar esta identificación legal, la asociación debe publicar aquí su denominación oficial, NIF, domicilio social, datos de inscripción registral y un medio de contacto electrónico.</p>
+        <p class="pending-note"><strong>Información pendiente:</strong> los datos oficiales de identificación y contacto de la asociación no constan en la información disponible para preparar esta página. Deben completarse antes de considerar publicado el aviso legal definitivo.</p>
+      </section>
+
+      <section>
+        <h2>2. Objeto y uso del sitio</h2>
+        <p>La web ofrece información general sobre la campaña, sus argumentos, actividades y recursos. La calculadora de pensión tiene carácter orientativo: sus resultados son estimaciones y no constituyen asesoramiento individual ni sustituyen la información de la Seguridad Social.</p>
+        <p>La persona usuaria se compromete a utilizar el sitio de forma lícita y a no realizar actividades que puedan dañar, sobrecargar o impedir su funcionamiento.</p>
+      </section>
+
+      <section>
+        <h2>3. Propiedad intelectual e industrial</h2>
+        <p>Los contenidos, textos, diseños, imágenes y signos distintivos del sitio pertenecen a sus titulares legítimos. No se autoriza su reproducción o distribución con fines comerciales sin permiso, salvo en los casos permitidos por la ley. Los materiales de terceros conservan sus propios derechos y condiciones de uso.</p>
+      </section>
+
+      <section>
+        <h2>4. Enlaces a sitios de terceros</h2>
+        <p>Este sitio puede enlazar a servicios externos, como Change.org y redes sociales. Esos servicios tienen sus propias condiciones y políticas de privacidad; ASJUBI40 no controla sus contenidos ni sus prácticas.</p>
+      </section>
+
+      <section>
+        <h2>5. Responsabilidad y disponibilidad</h2>
+        <p>Se procura mantener la información actualizada, pero puede contener errores o quedar desfasada. ASJUBI40 podrá actualizar los contenidos y la disponibilidad del sitio. La información de esta web no debe utilizarse como única base para tomar decisiones sobre prestaciones o derechos individuales.</p>
+      </section>
+
+      <section>
+        <h2>6. Legislación aplicable</h2>
+        <p>Este aviso se rige por la legislación española. La información identificativa del prestador deberá completarse conforme a las obligaciones que resulten aplicables.</p>
+      </section>
+
+      <p class="updated">Última actualización: 10 de diciembre de 2026.</p>
+      <a class="other-link" href={`${baseUrl}privacidad/`}>Consulta también Privacidad y protección de datos →</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .legal-page { min-height:60vh; padding:4rem 0 5rem; background:#f5f7f9; }
+  .legal-wrap { width:min(820px, calc(100% - 2.5rem)); margin:0 auto; }
+  .back-link,.other-link { color:#0f4569; font-weight:700; text-decoration:none; }
+  .back-link:hover,.other-link:hover { text-decoration:underline; }
+  .eyebrow { margin-top:3rem; }
+  h1 { margin:.3rem 0 1rem; color:#0f2942; font-family:"DM Serif Display", Georgia, serif; font-size:clamp(2.6rem,6vw,4rem); line-height:1.1; }
+  .lead { margin:0 0 2.5rem; color:#506070; font-size:1.2rem; }
+  section { margin:2rem 0; }
+  h2 { color:#0f2942; font-size:1.35rem; }
+  section p { color:#354858; }
+  .pending-note { padding:1rem 1.2rem; border-left:4px solid #c81e1e; background:#fff; }
+  .updated { margin-top:2.5rem; color:#647482; font-size:.9rem; }
+  .other-link { display:inline-block; margin-top:.5rem; }
+</style>

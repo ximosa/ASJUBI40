@@ -1,0 +1,76 @@
+﻿---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<Layout title="Privacidad y protección de datos | ASJUBI40" description="Información sobre privacidad y tratamiento de datos personales en la web de ASJUBI40.">
+  <main id="contenido" class="legal-page">
+    <div class="legal-wrap">
+      <a class="back-link" href={`${baseUrl}#inicio`}>← Volver a ASJUBI40</a>
+      <p class="eyebrow">Tus datos y tu privacidad</p>
+      <h1>Privacidad y protección de datos</h1>
+      <p class="lead">En esta página explicamos qué datos se tratan al visitar la web y qué ocurre cuando sigues enlaces a servicios externos.</p>
+
+      <section>
+        <h2>1. Responsable del tratamiento</h2>
+        <p>El responsable es ASJUBI40. La asociación debe completar esta información con su denominación oficial, domicilio y un correo o medio de contacto para consultas de privacidad antes de publicar la política definitiva.</p>
+        <p class="pending-note"><strong>Información pendiente:</strong> no se han proporcionado los datos oficiales de contacto del responsable. Añádelos aquí para que las personas puedan ejercer sus derechos.</p>
+      </section>
+
+      <section>
+        <h2>2. Datos tratados en esta web</h2>
+        <p>La calculadora se ejecuta en el navegador y muestra una estimación a partir de los datos que introduce la propia persona usuaria; la web no incluye una función para enviar esos datos a ASJUBI40. La firma de la petición se realiza en Change.org y está sujeta a la política de privacidad de esa plataforma.</p>
+        <p>Al acceder al sitio, el proveedor de alojamiento y la infraestructura técnica pueden tratar datos de conexión necesarios para prestar y proteger el servicio, como ocurre habitualmente con los registros técnicos. La asociación debe confirmar con su configuración de alojamiento qué datos se registran, durante cuánto tiempo y quién puede acceder a ellos.</p>
+      </section>
+
+      <section>
+        <h2>3. Finalidades y base jurídica</h2>
+        <p>Los datos técnicos que resulten necesarios podrán tratarse para entregar el sitio, mantener su seguridad y diagnosticar incidencias, sobre la base del interés legítimo en mantener un servicio seguro y operativo. No se ha identificado en esta web un formulario propio de recogida de datos personales ni un sistema propio de analítica.</p>
+      </section>
+
+      <section>
+        <h2>4. Servicios de terceros</h2>
+        <p>La web enlaza a Change.org, YouTube, Facebook y X. Al abrir esos enlaces, dichos proveedores pueden tratar datos conforme a sus propias políticas. Además, esta web carga tipografías desde Google Fonts, por lo que el navegador contacta con servidores de Google para solicitar esos recursos. Consulta las políticas de cada proveedor para conocer sus tratamientos.</p>
+      </section>
+
+      <section>
+        <h2>5. Conservación y destinatarios</h2>
+        <p>ASJUBI40 no mantiene una base propia de firmas desde esta web. Los plazos de conservación de registros técnicos dependen de la configuración del alojamiento y deben confirmarse con el proveedor. No se cederán datos personales desde la web, salvo obligación legal o cuando sea necesario para prestar el servicio a través de proveedores técnicos.</p>
+      </section>
+
+      <section>
+        <h2>6. Tus derechos</h2>
+        <p>Puedes solicitar el acceso, rectificación, supresión, oposición, limitación del tratamiento y, cuando corresponda, portabilidad de tus datos, además de retirar el consentimiento cuando el tratamiento se base en él. Para ejercer estos derechos o plantear una consulta, contacta con ASJUBI40 usando el medio de contacto oficial que debe añadirse en esta página. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos.</p>
+      </section>
+
+      <section>
+        <h2>7. Cookies</h2>
+        <p>Esta web no incorpora actualmente un sistema propio de analítica ni un formulario de recogida de datos. Los servicios externos enlazados pueden utilizar sus propias cookies cuando accedas a sus páginas. La asociación debe revisar las cookies y recursos de terceros que cargue el sitio y actualizar esta información si cambia la configuración.</p>
+      </section>
+
+      <section>
+        <h2>8. Cambios en esta política</h2>
+        <p>Esta información podrá actualizarse si cambian las funciones de la web o los tratamientos de datos. Se indicará la fecha de la última revisión.</p>
+      </section>
+
+      <p class="updated">Última actualización: 10 de diciembre de 2026.</p>
+      <a class="other-link" href={`${baseUrl}aviso-legal/`}>Consulta también el Aviso legal →</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .legal-page { min-height:60vh; padding:4rem 0 5rem; background:#f5f7f9; }
+  .legal-wrap { width:min(820px, calc(100% - 2.5rem)); margin:0 auto; }
+  .back-link,.other-link { color:#0f4569; font-weight:700; text-decoration:none; }
+  .back-link:hover,.other-link:hover { text-decoration:underline; }
+  .eyebrow { margin-top:3rem; }
+  h1 { margin:.3rem 0 1rem; color:#0f2942; font-family:"DM Serif Display", Georgia, serif; font-size:clamp(2.6rem,6vw,4rem); line-height:1.1; }
+  .lead { margin:0 0 2.5rem; color:#506070; font-size:1.2rem; }
+  section { margin:2rem 0; }
+  h2 { color:#0f2942; font-size:1.35rem; }
+  section p { color:#354858; }
+  .pending-note { padding:1rem 1.2rem; border-left:4px solid #c81e1e; background:#fff; }
+  .updated { margin-top:2.5rem; color:#647482; font-size:.9rem; }
+  .other-link { display:inline-block; margin-top:.5rem; }
+</style>
